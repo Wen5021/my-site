@@ -1,0 +1,48 @@
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mole-enter {
+  from { opacity: 0; transform: translateY(24px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.flame { transform-box: fill-box; transform-origin: center 75%; animation: flicker .57s ease-in-out var(--delay) infinite alternate; }
+@keyframes flicker {
+  from { transform: scale(.84, 1.07) rotate(-6deg); opacity: .8; }
+  to { transform: scale(1.04, .94) rotate(5deg); opacity: 1; }
+}
+.smoke { animation: drift .82s ease-out forwards; }
+@keyframes drift {
+  from { opacity: .8; transform: translateY(2px); }
+  to { opacity: 0; transform: translate(10px, -22px); }
+}
+.celebration { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.celebration i { position: absolute; left: var(--x); font-style: normal; }
+.spark {
+  top: var(--y); width: 5px; height: 5px; border-radius: 50%;
+  background: var(--particle); box-shadow: 0 0 7px var(--particle);
+  animation: burst 1.45s ease-out var(--delay) both;
+}
+.confetti {
+  top: 0; width: 6px; height: 10px; border-radius: 2px;
+  background: var(--particle); animation: fall 2.9s ease-in var(--delay) both;
+}
+.night-star { top: var(--y); color: #ffedb8; animation: starlight 2s ease-out var(--delay) both; }
+@keyframes burst {
+  from { opacity: 0; transform: translate(0, 0) scale(.5); }
+  18% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.45); }
+}
+@keyframes fall {
+  from { opacity: 0; transform: translateY(-20px) rotate(0); }
+  14%, 70% { opacity: .85; }
+  to { opacity: 0; transform: translate(22px, 560px) rotate(var(--turn)); }
+}
+@keyframes starlight {
+  from { opacity: 0; transform: scale(.5); }
+  32% { opacity: 1; transform: scale(1.25); }
+  to { opacity: .72; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

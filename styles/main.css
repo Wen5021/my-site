@@ -1,0 +1,284 @@
+:root {
+  color-scheme: light;
+  --ink: #203957;
+  --muted: #496481;
+  --blue: #285bab;
+  --blue-dark: #204b8f;
+  --paper: #fbf7ec;
+  --line: #d9dce0;
+  --serif: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(#547a9419 .65px, transparent .65px);
+  background-size: 6px 6px;
+  font-family: var(--sans);
+  line-height: 1.55;
+}
+img { display: block; max-width: 100%; object-fit: contain; }
+button, input { font: inherit; }
+button { color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline: 3px solid #b17b2e; outline-offset: 4px; }
+h1:focus, h2:focus { outline: none; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: var(--serif); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+.site-header {
+  max-width: 1200px;
+  margin-inline: auto;
+  min-height: 88px;
+  padding: 12px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand { display: flex; align-items: center; gap: 9px; font-family: var(--serif); font-size: 1.12rem; font-weight: bold; white-space: nowrap; }
+.brand img { border-radius: 50%; background: #e3eef8; border: 1px solid #c8d8e9; }
+.journey { list-style: none; display: flex; align-items: center; gap: 8px; padding: 0; margin: 0; }
+.journey li { padding: 7px 12px; color: var(--muted); white-space: nowrap; font-size: .875rem; }
+.journey li[aria-current] { color: #234e90; background: #e4edf7; border-radius: 20px; font-weight: 700; }
+main { max-width: 1200px; padding: 14px 30px max(26px, env(safe-area-inset-bottom)); margin-inline: auto; }
+.page { animation: page-in .33s ease-out both; }
+.welcome-card {
+  position: relative;
+  display: grid;
+  grid-template: "title art" auto "action art" auto / 1fr 1.22fr;
+  align-content: center;
+  min-height: min(610px, 76vh);
+  overflow: hidden;
+  padding: clamp(36px, 6vw, 82px);
+  border: 1px solid #d9d9cc;
+  border-radius: 34px 38px 27px 34px;
+  background: radial-gradient(ellipse at 81% 40%, #ecf4f6, transparent 58%), #fffaf0;
+  box-shadow: 0 12px 36px #76674112, inset 0 0 0 7px #fffdfa85;
+}
+.welcome-title { grid-area: title; position: relative; z-index: 1; align-self: end; }
+.english-title { color: #486d9d; font: italic 1.15rem/1.4 Georgia, serif; letter-spacing: .015em; margin-bottom: 18px; }
+.welcome h1 img { width: min(100%, clamp(228px, 33vw, 385px)); height: auto; }
+.welcome-action { grid-area: action; position: relative; z-index: 1; align-self: start; }
+.welcome-action p { color: #455d74; max-width: 22em; margin: 25px 0; font-size: 1.02rem; line-height: 1.85; }
+.welcome-art {
+  grid-area: art;
+  position: relative;
+  align-self: center;
+  min-width: 0;
+  width: 112%;
+  margin-left: -5%;
+  aspect-ratio: 4 / 3;
+  background: url("../assets/meadow.svg") center / contain no-repeat;
+}
+.welcome-mole { width: auto; height: 92%; position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%); }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background .18s, transform .18s, box-shadow .18s;
+}
+.button:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.button.primary { background: var(--blue); color: #fffdf7; border-color: #244c8e; box-shadow: 0 4px 0 #193e79; }
+.button.primary:not(:disabled):hover { background: var(--blue-dark); }
+.button.primary:disabled { background: #e3eaf3; color: #536d86; border-color: #d0dbea; box-shadow: none; }
+.button.primary span { color: #ffe1a0; }
+.welcome-action .button { min-width: 180px; }
+.button.secondary { background: #fffdf3; border-color: #cbd8e7; color: #315681; }
+.button.secondary:not(:disabled):hover { background: #eaf2fa; }
+.button.secondary:disabled { opacity: .55; }
+.action-row { display: flex; flex-wrap: wrap; gap: 11px; align-items: center; justify-content: center; }
+
+.chapter-heading { margin: 5px auto 19px; text-align: center; }
+.chapter-heading h1, .surprise-card h1 { font-size: clamp(1.9rem, 4vw, 3.35rem); line-height: 1.25; letter-spacing: .04em; }
+.guide { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 6px; color: var(--muted); }
+.guide img { flex: 0 0 48px; height: 48px; }
+.guide p { max-width: 29em; text-align: left; }
+
+.ceremony-card {
+  overflow: hidden;
+  max-width: 760px;
+  margin: auto;
+  border: 1px solid #d2deeb;
+  border-radius: 24px;
+  background: #fefaf1;
+  box-shadow: 0 9px 24px #3b5a7b12;
+}
+.ceremony-scene { padding: 12px 14px 9px; text-align: center; background: #dfeef9; transition: background .55s; }
+.ceremony.is-lit .ceremony-scene { background: #385883; }
+.ceremony.is-blown .ceremony-scene { background: #293c5f; }
+.ceremony-scene .cake-mount { max-width: 445px; }
+.wish-slot { min-height: 38px; }
+#wish { display: inline-block; color: #fff0ba; font: italic bold clamp(1.7rem, 5vw, 2.7rem)/1 Georgia, serif; animation: page-in .55s ease-out both; }
+.ceremony-controls { padding: 15px 20px 21px; text-align: center; }
+.ceremony-controls fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.ceremony-controls legend { margin: auto; padding: 0 0 7px; font-weight: 700; }
+.candle-options { display: flex; justify-content: center; gap: 8px; }
+.candle-options button, .layer-actions button {
+  min-width: 50px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid #c6d6e7;
+  border-radius: 10px;
+  background: #fffbf0;
+  font-size: .875rem;
+}
+.candle-options button[aria-pressed="true"] { background: #dbeafc; border-color: #477abb; color: #234c83; font-weight: 700; }
+.candle-options button:disabled, .layer-actions button:disabled { opacity: .5; }
+.text-button { background: none; border: 0; min-height: 44px; padding: 7px 12px; color: #315e9e; text-decoration: underline; text-underline-offset: 4px; }
+.music p { color: #516984; }
+
+.surprise-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 520px;
+  padding: 40px 18px 36px;
+  text-align: center;
+  border-radius: 28px;
+  color: #fff9e9;
+  background: radial-gradient(ellipse at 50% 65%, #547aa8, #263e65 75%);
+}
+.surprise-card > :not(.celebration) { position: relative; }
+.surprise-card h1 { color: #fff1c8; }
+.envelope-scene { width: min(200px, 67vw); margin: 9px auto 1px; animation: mole-enter .65s .25s backwards; }
+.envelope-scene img { width: 100%; height: auto; }
+.envelope {
+  position: absolute;
+  left: 56%;
+  top: 46%;
+  width: 33%;
+  height: 21%;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  transform: rotate(-5deg);
+}
+.surprise-prompt { max-width: 25em; margin: 0 auto 17px; line-height: 1.8; }
+.surprise-card .button.primary { background: #cde6ff; color: #254774; border-color: #b8d9f7; box-shadow: 0 4px 0 #1e395e; }
+.surprise-card .button.primary:hover { background: #e3f1ff; }
+.letter {
+  width: min(100%, 520px);
+  margin: 10px auto 4px;
+  --row: 2rem;
+  padding: var(--row) clamp(18px, 5vw, 38px);
+  text-align: left;
+  color: #293e57;
+  background: repeating-linear-gradient(to bottom, #fffaf0 0 calc(var(--row) - 1px), #d9dedf 0 var(--row));
+  background-position: 0 -.25rem;
+  border: 1px solid #e9dbc2;
+  border-radius: 8px 11px 18px 8px;
+  box-shadow: 0 11px 28px #14274150;
+  animation: mole-enter .5s backwards;
+}
+.letter h2, .letter p { margin: 0; line-height: var(--row); font-family: var(--serif); }
+.letter h2 { font-size: 1.125rem; color: #254f8e; }
+#letter-body { text-indent: 2em; }
+.letter .signature { margin-top: var(--row); text-align: right; color: #3c6393; }
+.replay { color: #e1efff; margin-top: 12px; }
+
+@media (max-width: 720px) {
+  .site-header { min-height: 0; padding: 13px 14px 5px; flex-direction: column; gap: 5px; }
+  .brand { font-size: 1rem; gap: 6px; }
+  .brand img { width: 33px; height: 33px; }
+  .journey { gap: 2px; }
+  .journey li { padding: 5px 9px; }
+  main { padding: 9px 13px max(20px, env(safe-area-inset-bottom)); }
+  .welcome-card {
+    grid-template: "title" auto "art" auto "action" auto / minmax(0, 1fr);
+    min-height: 0;
+    padding: 23px 14px 24px;
+    text-align: center;
+    border-radius: 24px 26px 20px 24px;
+  }
+  .english-title { font-size: .96rem; margin-bottom: 9px; }
+  .welcome h1 img { width: min(100%, clamp(205px, 64vw, 282px)); margin-inline: auto; }
+  .welcome-art { width: min(100%, 380px); margin: 8px auto 0; }
+  .welcome-action p { margin: 5px auto 15px; font-size: 1rem; line-height: 1.65; }
+  .chapter-heading { margin-bottom: 12px; }
+  .guide { gap: 6px; }
+  .guide img { flex-basis: 42px; height: 42px; }
+  .guide p { font-size: 1rem; }
+  .surprise-card { padding-top: 31px; min-height: 0; }
+}
+
+@media (max-width: 345px) {
+  main { padding-inline: 8px; }
+  .action-row { gap: 8px; }
+  .action-row .button { padding-inline: 12px; }
+}
+
+/* The cover is a cream paper leaf on blue checked bookcloth. */
+body {
+  background-color: #e5eff4;
+  background-image: repeating-linear-gradient(0deg, transparent 0 19px, #6895ad15 19px 20px),
+                    repeating-linear-gradient(90deg, transparent 0 19px, #6895ad15 19px 20px);
+  background-size: 20px 20px;
+}
+.welcome-card {
+  border: 2px solid #7897a7;
+  background: radial-gradient(ellipse at 79% 52%, #deedf3 0, transparent 55%), #fffaf0;
+  box-shadow: 3px 5px 0 #a5c3d3, 6px 9px 0 #f6f2df, 6px 10px 0 #92adbc;
+}
+
+.english-title { font-family: Georgia, serif; color: #426780; }
+.button.primary { background: #316390; border-radius: 18px 15px 17px 13px; box-shadow: 1px 3px 0 #193f60; }
+.welcome-mole { height: 98%; bottom: 3%; }
+.candle-options button { border-radius: 14px 16px 12px 15px; }
+.candle-options button::before {
+  display: inline-block; content: ""; width: 7px; height: 18px; margin-right: 6px; vertical-align: -3px;
+  border: 1px solid #7a7485; border-radius: 3px;
+  background: repeating-linear-gradient(-30deg, #fff9ed 0 3px, var(--wax,#f0afba) 3px 7px);
+}
+.candle-options button:nth-child(2) { --wax: #92bddf; }
+.candle-options button:nth-child(3) { --wax: #efbf71; }
+
+/* Painted paper, cloth binding and illustrated ingredient cards. */
+:root { --ink: #293e43; --blue: #35617a; --blue-dark: #234c64; }
+body { background: #e8efee; background-image: radial-gradient(#68868123 .7px,transparent .9px); background-size: 5px 5px; }
+.welcome-card { background: radial-gradient(ellipse at 78% 50%,#e0efea,transparent 51%),#fff9eb; border-color:#8c9e91; box-shadow:2px 4px 0 #fcf7e9,3px 6px 0 #94aaa0,5px 10px 0 #496e7630; }
+
+.welcome-action .button { border-radius: 50px 44px 47px 41px; background:#336880; border:1.5px solid #314e53; }
+.english-title { color:#647971; font-size:clamp(.85rem,1.4vw,1.1rem); }
+.chapter-heading h1 { font-family:"YouYuan","Yuanti SC","KaiTi",var(--serif); color:#2b505c; }
+.candle-options { gap:12px; }
+.candle-options button { min-width:70px; padding:5px 9px; color:#4c5755; background:#fffbef; border:1px solid #b7baaa; }
+.candle-options button::before { display:none; }
+.candle-options svg { width:48px; height:31px; display:block; margin:0 auto 2px; }
+.candle-options button[aria-pressed="true"] { border-color:#597f86; background:#e6efdf; box-shadow:0 2px 0 #8baaa4; }
+.ceremony-scene { background:radial-gradient(ellipse at 50% 70%,#fff4d9,#d7e9e8 65%,#c8dedf); }
+.ceremony.is-lit .ceremony-scene { background:radial-gradient(ellipse at 50% 43%,#8a8277,#526c7b 40%,#334958 90%); }
+
+/* A single illustrated cover, with the bakery name on the page itself. */
+body:has(.welcome:not([hidden])) .site-header { display:none; }
+main:has(.welcome:not([hidden])) { padding-top:clamp(20px,6vh,65px); }
+.welcome-card {
+  background:#fffbef;
+  padding:clamp(30px,6vw,74px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  column-gap:clamp(16px,3vw,40px);
+  max-width:1000px;
+  margin:auto;
+}
+.welcome-art { width:100%; margin:0; }
+.welcome-action p { margin:18px 0 22px; }
+@media(max-width:720px) {
+  .welcome-card { grid-template-columns:minmax(0,1fr); padding:26px 20px; gap:15px; }
+  .welcome-art { width:min(100%,320px); margin:0 auto; }
+  .welcome-action p { margin:0 auto 14px; }
+  .welcome h1 img { width:min(66vw,250px); }
+}
